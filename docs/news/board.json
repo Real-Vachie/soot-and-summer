@@ -2,6 +2,14 @@
   "v": 1,
   "posts": [
     {
+      "id": "2026-12-01-next-release",
+      "date": "2026-12-01",
+      "title": "Reptiles on the way, quieter sounds and more",
+      "text": "🦎 Reptile Pack: stay tuned\nSomething scaly is on its way. Find it on the Packs shelf under Stay tuned and tap it to see who's coming. The shelf now shows packs you can get first, then Stay tuned, then yours.\n\n🔈 Sounds only when you say hi\nPets make sounds only when you tap, pet, hold or call them, never on their own. Settings › Sounds is Touch only or Off; if you had Sounds on, you're on Touch only now.\n\n⌨️ Pets stay down when you type\nWhen the keyboard pops up or goes away, pets that ducked out of the way stay down instead of popping up and dropping again.\n\n🐾 Little fixes\nSpotted cats like the snow leopard keep their spots off the face when they sleep or loaf, and a hiding bunny or hare no longer sits up to peek over the edge. Tall dogs like the German shepherd duck lower, so only ears and eyes show, and a cat turning round keeps its umbrella in its mouth.",
+      "button": "Open Packs",
+      "open": "packs"
+    },
+    {
       "id": "2026-11-09-hopper-pack-season-effects",
       "date": "2026-11-09",
       "title": "The Hopper Pack and Season effects",
