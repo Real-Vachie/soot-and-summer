@@ -118,6 +118,9 @@ nav a.on{background:var(--bg-3);color:var(--text)}
 .pets figure{margin:0;width:78px;text-align:center;font-size:12px;color:var(--muted)}
 .pets img{width:64px;height:64px;object-fit:contain;margin:0 auto 2px}
 @media (max-width:600px){.pack{grid-template-columns:1fr}.pack>img{width:110px}}
+.pack.tuned{opacity:.75;border-style:dashed}
+.pack .scaly{width:150px;aspect-ratio:1;border-radius:22px;background:var(--bg-3);display:grid;place-items:center;font-size:72px}
+@media (max-width:600px){.pack .scaly{width:110px;font-size:52px}}
 .every{background:linear-gradient(135deg,color-mix(in srgb,var(--summer) 18%,var(--bg)),var(--bg))}
 
 /* compare: Free vs With any pack (every pack gives the same; the pack cards above show what's in each) */
@@ -366,6 +369,13 @@ footer .brand{font-size:16px}
             <figure><img src="media/pets/wallaby.webp?v=1" alt="">Wallaby</figure>
             <figure><img src="media/pets/quokka.webp?v=1" alt="">Quokka</figure>
           </div>
+        </div>
+      </div>
+      <div class="pack tuned">
+        <div class="scaly" aria-hidden="true">🦎</div>
+        <div>
+          <h3>Reptile Pack <span class="tag">Stay tuned</span></h3>
+          <p>Something scaly is on its way. Not on sale yet: in the app, open <b>Packs</b> and tap it under <b>Stay tuned</b> to see who's coming.</p>
         </div>
       </div>
       <div class="pack every">
