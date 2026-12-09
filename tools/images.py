@@ -2,23 +2,31 @@
 from pathlib import Path
 from PIL import Image
 H = Path.home(); F = H/'Projects/summer-phone/promo/frames'; S = H/'Projects/summer-phone/store'; M = Path('docs/media')
-PETS = 'summer_none soot_none lab_none raccoon_crown redpanda_none fox_cowboy skunk_bow possum_party lynx_tophat serval_flowers ' \
-       'caracal_cap snowleopard_beanie sandcat_party squirrel_flowers chipmunk_bow groundhog_cap corgi_cap husky_beanie pug_party wolf_crown dachshund_bow dalmatian_tophat ' \
-       'shiba_flowers beagle_cowboy arcticfox_beanie greyhound_cap'.split()
+# One hat per pet, never the same hat twice in a pack, no Halloween hats (event exclusives). Free pets go bare: hats come with a pack.
+PETS = {
+    'free': 'summer_none soot_none lab_none redpanda_none',
+    'cat': 'lynx_furhat serval_flowers caracal_fez snowleopard_chullo sandcat_panama ocelot_pirate pallas_kalpak bobcat_cowboy '
+           'siamese_crown ragdoll_bow mainecoon_viking bengal_propeller sphynx_beret',
+    'dog': 'corgi_party husky_beanie pug_chef dachshund_tyrolean dalmatian_tophat shiba_tenugui beagle_flatcap greyhound_moto '
+           'wolf_wizard arcticfox_halo',
+    'backyard': 'raccoon_cap fox_bucket skunk_nonla possum_fila coati_viking squirrel_beret redsquirrel_tyrolean '
+                'palmsquirrel_propeller chipmunk_chullo groundhog_flatcap prairiedog_bow',
+}
 def fit(im, w, h=None):
     im = im.copy(); im.thumbnail((w, h or w), Image.LANCZOS); return im
-DOGS = 'lab corgi husky pug wolf dachshund dalmatian shiba beagle arcticfox greyhound'.split()
-SQ = {'squirrel': 'sit', 'chipmunk': 'sit', 'groundhog': 'upright'}   # the squirrel family's own body: promo/squirrels (sat up)
-for p in PETS:
-    name = p.split('_')[0]
-    f = H/f'Projects/summer-phone/promo/dogs/{name}_sit_0.png' if name in DOGS else F/f'{p}_0.png'  # promo/frames has dogs on cat bodies
-    if name in SQ: f = H/f'Projects/summer-phone/promo/squirrels/{p}_{SQ[name]}_0.png'
+DOGS = 'lab corgi husky pug wolf dachshund dalmatian shiba beagle arcticfox greyhound'.split()   # the dogs' own body: promo/dogs
+SQ = {'squirrel': 'sit', 'redsquirrel': 'sit', 'palmsquirrel': 'sit', 'chipmunk': 'sit', 'groundhog': 'upright', 'prairiedog': 'upright'}  # promo/squirrels
+for p in ' '.join(PETS.values()).split():
+    name, hat = p.split('_')
+    if name in DOGS: f = H/('Projects/summer-phone/promo/dogs/' + f'{name}_sit' + ('' if hat == 'none' else f'-{hat}') + '_0.png')
+    elif name in SQ: f = H/f'Projects/summer-phone/promo/squirrels/{p}_{SQ[name]}_0.png'
+    else: f = F/f'{p}_0.png'
     im = Image.open(f).convert('RGBA'); im = im.crop(im.getbbox())
-    fit(im, 200).save(M/f'pets/{p.split("_")[0]}.webp', quality=85)
+    fit(im, 200).save(M/f'pets/{name}.webp', quality=85)
 fit(Image.open(S/'icon-512.png'), 256).save(M/'app-icon.png')  # the brand mark is copied by hand from summer-phone promo/brand/out
 # Hopper Pack (on sale since 1.5.96): the hoppers' own body, resting pose in a hat (promo/hoppers, pull_hoppers.sh)
-HOP = 'bunny_grey_sit-bow bunny_lop_sit-flowers bunny_dutch_sit-tophat jackrabbit_sit-cowboy hare_sit-flatcap frog_tree_squat-crown frog_pond_squat-cap ' \
-      'frog_dart_squat-party bullfrog_squat-tophat toad_squat-flatcap roo_red_stand-cowboy roo_grey_stand-cap wallaby_stand-beanie quokka_stand-flowers'.split()
+HOP = 'bunny_grey_sit-beanie bunny_lop_sit-flowers bunny_dutch_sit-bow jackrabbit_sit-cowboy hare_sit-tyrolean frog_tree_squat-crown frog_pond_squat-nonla ' \
+      'frog_dart_squat-propeller bullfrog_squat-viking toad_squat-fez roo_red_stand-panama roo_grey_stand-cap wallaby_stand-chullo quokka_stand-party'.split()
 for p in HOP:
     im = Image.open(H/f'Projects/summer-phone/promo/hoppers/{p}_0.png').convert('RGBA'); im = im.crop(im.getbbox())
     fit(im, 200).save(M/f'pets/{p.rsplit("_", 1)[0]}.webp', quality=85)
