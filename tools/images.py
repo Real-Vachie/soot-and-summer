@@ -30,7 +30,14 @@ HOP = 'bunny_grey_sit-beanie bunny_lop_sit-flowers bunny_dutch_sit-bow jackrabbi
 for p in HOP:
     im = Image.open(H/f'Projects/summer-phone/promo/hoppers/{p}_0.png').convert('RGBA'); im = im.crop(im.getbbox())
     fit(im, 200).save(M/f'pets/{p.rsplit("_", 1)[0]}.webp', quality=85)
-for p in ('cat_pack', 'dog_pack', 'hopper_pack'): fit(Image.open(S/f'packs/{p}.png'), 360).save(M/f'{p}.webp', quality=85)
+# Reptile Pack (on sale with the release after 1.5.104): resting pose in a hat (promo/reptiles, summer-phone promo/pull_reptiles.sh); a dozen covering every body, coiled snakes only (lying-out ones shrink to a line)
+REP = 'leopardgecko-beanie crestedgecko-bow beardeddragon-crown bluetongue-cap greeniguana-panama veiledchameleon-flowers hermannstortoise-cowboy ' \
+      'boxturtle-tophat americanalligator-viking gharial-fez cornsnake-party kingsnake-wizard'.split()
+for p in REP:
+    pet, hat = p.split('-')
+    im = Image.open(H/f'Projects/summer-phone/promo/reptiles/{pet}_rest-{hat}_0.png').convert('RGBA'); im = im.crop(im.getbbox())
+    fit(im, 200).save(M/f'pets/{pet}.webp', quality=85)
+for p in ('cat_pack', 'dog_pack', 'hopper_pack', 'reptile_pack'): fit(Image.open(S/f'packs/{p}.png'), 360).save(M/f'{p}.webp', quality=85)
 O = H/'Projects/sns-shorts/out/photos'
 room = Image.open(O/'group_a_16x9.png').convert('RGB'); room = room.crop((0, int(room.height * .38), room.width, room.height))  # below its title
 fit(room, 1600).save(M/'room.webp', quality=78)
