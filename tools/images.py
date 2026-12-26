@@ -5,7 +5,7 @@ H = Path.home(); F = H/'Projects/summer-phone/promo/frames'; S = H/'Projects/sum
 # One hat per pet, never the same hat twice in a pack, no Halloween hats (event exclusives). Free pets go bare: hats come with a pack.
 PETS = {
     'free': 'summer_none soot_none lab_none redpanda_none',
-    'cat': 'lynx_furhat serval_flowers caracal_fez snowleopard_chullo sandcat_panama ocelot_pirate pallas_kalpak bobcat_cowboy '
+    'cat': 'lynx_trapper serval_flowers caracal_fez snowleopard_chullo sandcat_panama ocelot_pirate pallas_tam bobcat_cowboy '
            'siamese_crown ragdoll_bow mainecoon_viking bengal_propeller sphynx_beret',
     'dog': 'corgi_party husky_beanie pug_chef dachshund_tyrolean dalmatian_tophat shiba_tenugui beagle_flatcap greyhound_moto '
            'wolf_wizard arcticfox_halo',
