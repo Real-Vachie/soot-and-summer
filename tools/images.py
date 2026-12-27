@@ -37,7 +37,7 @@ for p in REP:
     pet, hat = p.split('-')
     im = Image.open(H/f'Projects/summer-phone/promo/reptiles/{pet}_rest-{hat}_0.png').convert('RGBA'); im = im.crop(im.getbbox())
     fit(im, 200).save(M/f'pets/{pet}.webp', quality=85)
-for p in ('cat_pack', 'dog_pack', 'hopper_pack', 'reptile_pack'): fit(Image.open(S/f'packs/{p}.png'), 360).save(M/f'{p}.webp', quality=85)
+for p in ('cat_pack', 'dog_pack', 'backyard_pack', 'hopper_pack', 'reptile_pack'): fit(Image.open(S/f'packs/{p}.png'), 360).save(M/f'{p}.webp', quality=85)
 O = H/'Projects/sns-shorts/out/photos'
 room = Image.open(O/'group_a_16x9.png').convert('RGB'); room = room.crop((0, int(room.height * .38), room.width, room.height))  # below its title
 fit(room, 1600).save(M/'room.webp', quality=78)
