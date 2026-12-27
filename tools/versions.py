@@ -15,4 +15,4 @@ def ver(m):
 for page in [Path(a) for a in sys.argv[1:]] or sorted(DOCS.glob('**/*.html')):
     old = page.read_text(); new = LINK.sub(ver, old)
     if new != old: page.write_text(new)
-    print(f"{page.name}: {sum(a != b for a, b in zip(LINK.findall(old), LINK.findall(new)))} names changed, {len(LINK.findall(new))} links")
+    print(f"{page.name}: {sum(a[0] != b[0] for a, b in zip(LINK.finditer(old), LINK.finditer(new)))} links renewed, {len(LINK.findall(new))} links")
