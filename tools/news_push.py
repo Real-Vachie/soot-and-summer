@@ -3,7 +3,8 @@
 
 Claude runs this on "push the news":
   1. ArtifactData list  url=https://claude.ai/artifact/C45ccYVziJAgCZintrwv11  collection=posts  out_dir=<dir>
-  2. python3 tools/news_push.py <dir>/posts            (add --dry to only print)
+     (or the claude-artifacts tool: db_list slug=5982999d-5694-410e-b017-6c05442a0594 collection=posts as_file=true)
+  2. python3 tools/news_push.py <dir>/posts            (or the saved file; add --dry to only print)
      Posts with a `hold` field (a version, e.g. "1.6.0") stay out until that release: add --release=1.6.0 then.
   3. commit + push the site; set the board's sync/state pushedAt = now; delete the posts marked deleted.
 
@@ -26,7 +27,12 @@ def main():
     if len(args) != 1:
         sys.exit("usage: news_push.py <folder of exported post .json files> [--dry]")
     rows = []
-    for f in sorted(Path(args[0]).glob("*.json")):
+    src = Path(args[0])
+    if src.is_file():      # the file db_list as_file saves: one {"id":…, "data":{…}} per line
+        for line in filter(str.strip, src.read_text().splitlines()):
+            r = json.loads(line)
+            rows.append(dict(r["data"], id=r["id"]))
+    for f in sorted(src.glob("*.json")) if src.is_dir() else []:
         d = json.loads(f.read_text())
         d = d.get("data", d)
         d["id"] = f.stem
