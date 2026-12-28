@@ -6,15 +6,19 @@ H = Path.home(); F = H/'Projects/summer-phone/promo/frames'; S = H/'Projects/sum
 PETS = {
     'free': 'summer_none soot_none lab_none redpanda_none',
     'cat': 'lynx_trapper serval_flowers caracal_fez snowleopard_chullo sandcat_panama ocelot_pirate pallas_tam bobcat_cowboy '
-           'siamese_crown ragdoll_bow mainecoon_viking bengal_propeller sphynx_beret',
+           'siamese_crown ragdoll_bow mainecoon_viking bengal_propeller sphynx_beret '
+           'tiger_party cheetah_cap jaguar_beanie british_deerstalker russianblue_bow2',
     'dog': 'corgi_party husky_beanie pug_chef dachshund_tyrolean dalmatian_tophat shiba_tenugui beagle_flatcap greyhound_moto '
-           'wolf_wizard arcticfox_halo',
+           'wolf_wizard arcticfox_halo golden_bow2 poodle_beret bordercollie_cap chihuahua_crown bernese_cowboy '
+           'pomeranian_flowers africanwilddog_bucket manedwolf_deerstalker',
     'backyard': 'raccoon_cap fox_bucket skunk_nonla possum_fila coati_viking squirrel_beret redsquirrel_tyrolean '
-                'palmsquirrel_propeller chipmunk_chullo groundhog_flatcap prairiedog_bow',
+                'palmsquirrel_propeller chipmunk_chullo groundhog_flatcap prairiedog_bow '
+                'ringtail_crown kinkajou_party genet_tophat grayfox_trapper kitfox_flowers',
 }
 def fit(im, w, h=None):
     im = im.copy(); im.thumbnail((w, h or w), Image.LANCZOS); return im
-DOGS = 'lab corgi husky pug wolf dachshund dalmatian shiba beagle arcticfox greyhound'.split()   # the dogs' own body: promo/dogs
+DOGS = 'lab corgi husky pug wolf dachshund dalmatian shiba beagle arcticfox greyhound golden poodle bordercollie chihuahua bernese pomeranian '\
+       'africanwilddog manedwolf'.split()   # the dogs' own body: promo/dogs
 SQ = {'squirrel': 'sit', 'redsquirrel': 'sit', 'palmsquirrel': 'sit', 'chipmunk': 'sit', 'groundhog': 'upright', 'prairiedog': 'upright'}  # promo/squirrels
 for p in ' '.join(PETS.values()).split():
     name, hat = p.split('_')
@@ -26,7 +30,8 @@ for p in ' '.join(PETS.values()).split():
 fit(Image.open(S/'icon-512.png'), 256).save(M/'app-icon.png')  # the brand mark is copied by hand from summer-phone promo/brand/out
 # Hopper Pack (on sale since 1.5.96): the hoppers' own body, resting pose in a hat (promo/hoppers, pull_hoppers.sh)
 HOP = 'bunny_grey_sit-beanie bunny_lop_sit-flowers bunny_dutch_sit-bow jackrabbit_sit-cowboy hare_sit-tyrolean frog_tree_squat-crown frog_pond_squat-nonla ' \
-      'frog_dart_squat-propeller bullfrog_squat-viking toad_squat-fez roo_red_stand-panama roo_grey_stand-cap wallaby_stand-chullo quokka_stand-party'.split()
+      'frog_dart_squat-propeller bullfrog_squat-viking toad_squat-fez roo_red_stand-panama roo_grey_stand-cap wallaby_stand-chullo quokka_stand-party ' \
+      'hare_snowshoe_sit-trapper kangaroo_rat_sit-bucket jerboa_sit-beret springhare_sit-flatcap'.split()
 for p in HOP:
     im = Image.open(H/f'Projects/summer-phone/promo/hoppers/{p}_0.png').convert('RGBA'); im = im.crop(im.getbbox())
     fit(im, 200).save(M/f'pets/{p.rsplit("_", 1)[0]}.webp', quality=85)
