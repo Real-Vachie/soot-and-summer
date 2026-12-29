@@ -2,6 +2,34 @@
   "v": 1,
   "posts": [
     {
+      "id": "2026-12-28-redrawn",
+      "date": "2026-12-28",
+      "title": "Big update!",
+      "text": "🐾 New pets\n43 new animals have joined the packs.\n\n✨ New looks\nPets, hats and beds all have improved looks! There are seven new hats too, dogs fit in every bed, and photo cats can have short or long fur.\n\n🌳 New Play park scenes\nPark, Meadow, Playroom, Sunroom and Living room, by day or night. Pets can nap on the seats!"
+    },
+    {
+      "id": "2026-12-28-43-new-animals",
+      "date": "2026-12-28",
+      "title": "43 new animals",
+      "text": "New cats, dogs, backyard animals and hoppers, from a tiger to a poodle to a kangaroo rat. Already have the pack? They're yours too.",
+      "button": "Open Packs",
+      "open": "packs"
+    },
+    {
+      "id": "2026-12-28-prehistoric-stay-tuned",
+      "date": "2026-12-28",
+      "title": "Prehistoric Pack: stay tuned",
+      "text": "Dinosaurs, a mammoth and a saber-toothed cat are on their way. See all 22 looks in Packs.",
+      "button": "Open Packs",
+      "open": "packs"
+    },
+    {
+      "id": "2026-12-16-free-snowman",
+      "date": "2026-12-18",
+      "title": "A free snowman",
+      "text": "Open the app this winter and a snowman is yours to keep, free. At least for winter. Every snowman is one of a kind, with its own sticks, coal, carrot and knit scarf. It hops about on its bottom snowball and waves a stick arm when you tap it. Pick Tall snowman or Short snowman from any pet's Look, or tap ↻ Build a new one for another."
+    },
+    {
       "id": "2026-12-17-reptile-pack",
       "date": "2026-12-17",
       "title": "The Reptile Pack is here",
@@ -14,12 +42,6 @@
       "date": "2026-12-16",
       "title": "Nine new animals and smoother moves",
       "text": "🐾 Nine new animals\nThe Cat Pack has a Persian, a black panther and a clouded leopard. The Backyard Pack has a fennec fox, a silver fox and a cross fox. The Hopper Pack has a strawberry dart frog with blue legs, a yellow-banded dart frog and a Himalayan rabbit. Both dart frogs climb the glass. Try them all in the Fitting Room.\n\n🌀 Smoother moves\nYour pets now ease from one pose to the next instead of jumping. They sit back hind end first, lie down front first and curl up slowly to sleep. Cats, dogs, bunnies, kangaroos and the Backyard animals all do it."
-    },
-    {
-      "id": "2026-12-16-free-snowman",
-      "date": "2026-12-16",
-      "title": "A free snowman",
-      "text": "Open the app this winter and a snowman is yours to keep, free. Every snowman is one of a kind, with its own sticks, coal, carrot and knit scarf. It hops about on its bottom snowball and waves a stick arm when you tap it. Pick Tall snowman or Short snowman from any pet's Look, or tap ↻ Build a new one for another."
     },
     {
       "id": "2026-12-16-tablets-dogs-booth-faces",
@@ -58,7 +80,7 @@
       "id": "2026-10-28-19-new-hats",
       "date": "2026-10-28",
       "title": "19 new hats",
-      "text": "Nineteen new hats for your pets: a wizard hat, a halo, a propeller beanie and more, plus hats from around the world like a fez, a nón lá, a kalpak, a chullo and a Panama hat. They come with any pack; pick one in the Fitting Room."
+      "text": "Nineteen new hats for your pets: a wizard hat, a halo, a propeller beanie and more, plus hats from around the world like a fez, a nón lá, a chullo and a Panama hat. They come with any pack; pick one in the Fitting Room."
     },
     {
       "id": "2026-10-28-search-help",
